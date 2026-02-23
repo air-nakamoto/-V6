@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使い方ガイド — 円卓の議論</title>
+
+    <!-- ファビコン -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- OGP -->
+    <meta property="og:title" content="使い方ガイド — 円卓の議論">
+    <meta property="og:description" content="円卓の議論の始め方・使い方を解説。6人のAIキャラクターとの議論をスムーズに進めるためのガイド。">
+    <meta property="og:image" content="https://air-nakamoto.github.io/round-table-discussion/gi.jpg">
+    <meta property="og:url" content="https://air-nakamoto.github.io/round-table-discussion/guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="円卓の議論">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="使い方ガイド — 円卓の議論">
+    <meta name="twitter:description" content="円卓の議論の始め方・使い方を解説。6人のAIキャラクターとの議論をスムーズに進めるためのガイド。">
+    <meta name="twitter:image" content="https://air-nakamoto.github.io/round-table-discussion/gi.jpg">
+
+    <meta name="description" content="円卓の議論の始め方・使い方を解説。6人のAIキャラクターとの議論をスムーズに進めるためのガイド。">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+
+        :root {
+            --bg: #0b0c10;
+            --bg-card: rgba(31, 40, 51, 0.4);
+            --bg-deep: #050608;
+            --text: #c5c6c7;
+            --text-muted: #8a9ba8;
+            --text-bright: #ffffff;
+            --border: rgba(69, 162, 158, 0.2);
+            --accent: #ff4b4b;
+            --accent-glow: rgba(255, 75, 75, 0.4);
+
+            /* キャラクターカラー */
+            --cyan: #00e5ff;
+            --silver: #e0e0e0;
+            --cocone: #ff5252;
+            --ir: #69f0ae;
+            --gouen: #ffd740;
+            --zero: #90a4ae;
+
+            --glass-bg: rgba(15, 20, 25, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ========== ナビゲーション ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--text-bright);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            font-size: 1.3em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-bright);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent), #c62828);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 0.85em;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        /* ========== 記事ヘッダー ========== */
+        .article-header {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(0, 229, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(255, 75, 75, 0.08) 0%, transparent 50%);
+            animation: bgPulse 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .article-header-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .article-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 188, 212, 0.12);
+            border: 1px solid rgba(0, 188, 212, 0.25);
+            color: var(--cyan);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .article-header h1 {
+            font-size: clamp(1.8em, 4vw, 2.8em);
+            font-weight: 900;
+            color: var(--text-bright);
+            margin-bottom: 16px;
+        }
+
+        .article-header p {
+            font-size: 1.05em;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ========== 目次 ========== */
+        .toc {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .toc-inner {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 32px 36px;
+            margin-bottom: 56px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .toc h2 {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 16px;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc;
+        }
+
+        .toc li {
+            counter-increment: toc;
+            margin: 8px 0;
+        }
+
+        .toc li a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc li a::before {
+            content: counter(toc) ".";
+            color: var(--text-muted);
+            font-weight: 700;
+            min-width: 24px;
+        }
+
+        .toc li a:hover {
+            color: var(--text-bright);
+        }
+
+        /* ========== 記事本文 ========== */
+        .article {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .article-section {
+            margin-bottom: 64px;
+        }
+
+        .article-section h2 {
+            font-size: 1.5em;
+            font-weight: 900;
+            color: var(--text-bright);
+            margin-bottom: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .article-section h2 .section-emoji {
+            font-size: 1em;
+        }
+
+        .article-section h3 {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin: 28px 0 12px;
+        }
+
+        .article-section p {
+            margin: 12px 0;
+            color: var(--text);
+            line-height: 2;
+        }
+
+        .article-section ul,
+        .article-section ol {
+            margin: 12px 0 12px 20px;
+        }
+
+        .article-section li {
+            margin: 6px 0;
+            line-height: 1.9;
+        }
+
+        /* ステップブロック */
+        .step-block {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 24px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step-block:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .step-block h4 {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+
+        .step-block p {
+            font-size: 0.95em;
+            margin: 4px 0;
+        }
+
+        /* ハイライトボックス */
+        .highlight-box {
+            background: rgba(0, 188, 212, 0.06);
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .highlight-box.warning {
+            background: rgba(255, 75, 75, 0.06);
+            border-color: rgba(255, 75, 75, 0.2);
+        }
+
+        .highlight-box strong {
+            color: var(--cyan);
+        }
+
+        .highlight-box.warning strong {
+            color: var(--accent);
+        }
+
+        /* Phase カード */
+        .phase-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 24px 0;
+            border-left: 4px solid var(--cyan);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 229, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .phase-card h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 8px;
+        }
+
+        .phase-card .phase-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #c62828);
+            color: #fff;
+            font-size: 0.7em;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .phase-card p {
+            font-size: 0.95em;
+            margin: 4px 0;
+        }
+
+        .phase-card ul {
+            margin: 8px 0 8px 20px;
+        }
+
+        .phase-card li {
+            font-size: 0.95em;
+            margin: 4px 0;
+        }
+
+        /* キャラ詳細カード */
+        .char-detail {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin: 20px 0;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            transition: all 0.4s;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .char-detail:hover {
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .char-dot {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2em;
+            color: var(--bg-deep);
+            flex-shrink: 0;
+            transition: transform 0.4s;
+        }
+
+        .char-dot span {
+            transform: rotate(-45deg);
+        }
+
+        .char-detail:hover .char-dot {
+            transform: rotate(135deg);
+        }
+
+        .char-detail:hover .char-dot span {
+            transform: rotate(-135deg);
+        }
+
+        .char-detail-info {
+            flex: 1;
+        }
+
+        .char-detail-info h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .char-detail-info .char-subtitle {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .char-detail-info p {
+            font-size: 0.95em;
+            margin: 4px 0;
+            line-height: 1.8;
+        }
+
+        .char-detail-info .char-quote {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-top: 8px;
+            padding-left: 12px;
+            border-left: 3px solid var(--border);
+        }
+
+        /* CTA（記事末尾） */
+        .article-cta {
+            text-align: center;
+            padding: 80px 24px;
+            background: linear-gradient(135deg, var(--bg-deep) 0%, #1a1a3e 50%, var(--bg-deep) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(0, 229, 255, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(255, 75, 75, 0.1) 0%, transparent 60%);
+            animation: ctaPulse 10s ease-in-out infinite alternate;
+        }
+
+        .article-cta-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .article-cta h2 {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--text-bright);
+            margin-bottom: 16px;
+        }
+
+        .article-cta p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--accent), #c62828);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05em;
+            transition: transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 24px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: color 0.3s;
+            margin-top: 16px;
+        }
+
+        .btn-link:hover {
+            color: var(--text-bright);
+        }
+
+        .cta-note {
+            display: block;
+            margin-top: 16px;
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+
+        /* ========== フッター ========== */
+        .footer {
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            padding: 48px 24px;
+        }
+
+        .footer-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-brand-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--text-bright);
+        }
+
+        .footer-brand-desc {
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-bright);
+        }
+
+        .footer-bottom {
+            max-width: 800px;
+            margin: 32px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            font-size: 0.8em;
+            color: var(--text-muted);
+        }
+
+        /* ========== レスポンシブ ========== */
+        @media (max-width: 768px) {
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .article-header {
+                padding: 100px 16px 40px;
+            }
+
+            .article {
+                padding: 0 16px 60px;
+            }
+
+            .toc {
+                padding: 0 16px;
+            }
+
+            .char-detail {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ナビゲーション -->
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">
+            <span>🏛️</span> 円卓の議論
+        </a>
+        <div class="nav-links">
+            <a href="index.html">ホーム</a>
+            <a href="kinokokakenoko.html">サンプル議論</a>
+            <a href="https://gemini.google.com/gem/e0db49e20901?usp=sharing" target="_blank" rel="noopener"
+                class="nav-cta">使ってみる</a>
+        </div>
+    </nav>
+
+    <!-- ヘッダー -->
+    <header class="article-header">
+        <div class="article-header-inner">
+            <div class="article-badge">📖 ガイド</div>
+            <h1>円卓の議論の使い方</h1>
+            <p>初めてでも安心。6人のAIキャラクターとの議論を<br>スムーズに進めるための完全ガイドです。</p>
+        </div>
+    </header>
+
+    <!-- 目次 -->
+    <div class="toc">
+        <div class="toc-inner">
+            <h2>📑 目次</h2>
+            <ol>
+                <li><a href="#what">円卓の議論とは？</a></li>
+                <li><a href="#start">始め方</a></li>
+                <li><a href="#examples">こんな相談ができます</a></li>
+                <li><a href="#chars">キャラクター紹介</a></li>
+                <li><a href="#flow">議論の流れ（Phase 0〜5）</a></li>
+                <li><a href="#tips">活用のコツ</a></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 記事本文 -->
+    <main class="article">
+
+        <!-- 1. 円卓の議論とは？ -->
+        <section class="article-section" id="what">
+            <h2><span class="section-emoji">🏛️</span> 円卓の議論とは？</h2>
+            <p>
+                「円卓の議論」は、<strong style="color: var(--text-bright);">6人のAIキャラクターがチームであなたの意思決定を支援する</strong>ボットです。
+                Google の Gemini Gem として公開されており、誰でも無料で使えます。
+            </p>
+            <p>
+                転職、人生の選択、アイデアの検証、人間関係の悩み——
+                一人で考えると視野が狭くなりがちな問題を、6つの異なる視点から多角的に議論します。
+            </p>
+
+            <div class="highlight-box">
+                <strong>💡 普通のAIチャットとの違い</strong>
+                <p>通常のAI相談は「1対1」ですが、円卓の議論は「1対6」。<br>
+                    分析家、共感者、推進者、批判者……それぞれが役割を持ち、<br>
+                    <strong style="color: var(--text-bright);">キャラ同士が掛け合いながら議論を深めてくれる</strong>のが最大の特徴です。
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. 始め方 -->
+        <section class="article-section" id="start">
+            <h2><span class="section-emoji">🚀</span> 始め方</h2>
+            <p>3ステップで今すぐ始められます。</p>
+
+            <div class="step-block">
+                <h4>Step 1：Gemini Gem にアクセス</h4>
+                <p>以下のリンクをクリックして、円卓の議論の Gemini Gem ページにアクセスします。</p>
+                <p style="margin-top: 12px;">
+                    <a href="https://gemini.google.com/gem/e0db49e20901?usp=sharing" target="_blank" rel="noopener"
+                        style="color: var(--cyan); font-weight: 700; text-decoration: underline;">
+                        👉 円卓の議論 — Gemini Gem
+                    </a>
+                </p>
+            </div>
+
+            <div class="step-block">
+                <h4>Step 2：Googleアカウントでログイン</h4>
+                <p>Gemini を使うには Google アカウントが必要です。<br>
+                    未ログインの場合は、Googleアカウントでログインしてください。</p>
+            </div>
+
+            <div class="step-block">
+                <h4>Step 3：相談を入力する</h4>
+                <p>チャット欄にあなたの相談を入力するだけでOK。<br>
+                    シアン（進行役のAIキャラクター）が議論の進め方を案内してくれます。</p>
+            </div>
+
+            <div class="highlight-box warning">
+                <strong>⚠️ 注意</strong>
+                <p>Gemini Gem を利用するには Google アカウントが必要です。<br>
+                    PCでもスマートフォンでも利用できます。</p>
+            </div>
+        </section>
+
+        <!-- 3. こんな相談ができます -->
+        <section class="article-section" id="examples">
+            <h2><span class="section-emoji">📝</span> こんな相談ができます</h2>
+            <p>円卓の議論は、「正解がない問い」に特に力を発揮します。</p>
+
+            <div class="step-block">
+                <h4>🏢 仕事・キャリア</h4>
+                <p>転職の判断、副業の是非、上司への提案内容の検討、チーム運営の方針など</p>
+            </div>
+
+            <div class="step-block">
+                <h4>💡 アイデア・企画</h4>
+                <p>新規事業の検証、企画の穴探し、ブレインストーミングの壁打ちなど</p>
+            </div>
+
+            <div class="step-block">
+                <h4>🏠 生活・人生</h4>
+                <p>引っ越し先の選定、大きな買い物の判断、ライフプランの見直しなど</p>
+            </div>
+
+            <div class="step-block">
+                <h4>🤔 悩み・モヤモヤ</h4>
+                <p>人間関係の対処法、自分の価値観の整理、漠然とした不安の言語化など</p>
+            </div>
+
+            <h3>🎯 相談の出し方</h3>
+            <p>最初の相談は、思いのまま気軽に書いてOKです。<br>
+                Phase 0 でシアンがきちんと整理してくれるので、きれいにまとめる必要はありません。</p>
+
+            <div class="highlight-box">
+                <strong>✅ おすすめの相談例</strong>
+                <ul>
+                    <li>「転職するかどうか迷っています。条件は〇〇で…」</li>
+                    <li>「新しいビジネスアイデアがあるんですが、これいけると思いますか？」</li>
+                    <li>「引っ越しを考えています。A市とB市で悩んでいて…」</li>
+                    <li>「人間関係で悩んでいて、どう対応すればいいか分かりません」</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💬 サンプル議論を読んでみよう</strong>
+                <p>「きのこの山 vs たけのこの里」をテーマにした<br>
+                    Phase 0〜5 の完全な議論ログを公開しています。<br>
+                    どんな議論が展開されるのか、実際の雰囲気を確かめてみてください。</p>
+                <p style="margin-top: 12px;">
+                    <a href="kinokokakenoko.html"
+                        style="color: var(--cyan); font-weight: 700; text-decoration: underline;">
+                        👉 サンプル議論を読む
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. キャラクター紹介 -->
+        <section class="article-section" id="chars">
+            <h2><span class="section-emoji">👥</span> キャラクター紹介</h2>
+            <p>6人それぞれの個性と得意分野を知っておくと、議論がより楽しくなります。</p>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--cyan);"><span>青</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--cyan);">シアン — 進行・ファシリテーター</h4>
+                    <div class="char-subtitle">冷静で公平な進行役</div>
+                    <p>議論全体を構造化し、各フェーズの進行をコントロールします。自分の意見は持たず、全員の視点を引き出すことに集中します。</p>
+                    <div class="char-quote">「ここまでの論点を整理します。」</div>
+                </div>
+            </div>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--silver);"><span>白</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--silver);">白銀（しろがね） — 事実・前提整理</h4>
+                    <div class="char-subtitle">冷静な分析者</div>
+                    <p>感情や勢いに流されず、判断に必要な事実・データ・前提条件を淡々と並べます。「それは仮定ですか？事実ですか？」と、曖昧な前提を明確にするのが得意です。</p>
+                    <div class="char-quote">「前提を確認させてください。」</div>
+                </div>
+            </div>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--cocone);"><span>赤</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--cocone);">心音（ここね） — 感情・直感・ケア</h4>
+                    <div class="char-subtitle">あなたの気持ちに寄り添う共感者</div>
+                    <p>「正しいかどうか」ではなく「どう感じているか」を大切にします。他の議論が数字やロジックに寄りすぎたとき、温度を戻してくれます。ただし全肯定はしません。</p>
+                    <div class="char-quote">「本当にそれで気持ちは大丈夫？」</div>
+                </div>
+            </div>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--ir);"><span>緑</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--ir);">アイアール — 発想・前提ずらし</h4>
+                    <div class="char-subtitle">水平思考の実践者</div>
+                    <p>何気ない疑問や別角度の話を投げることで、気づいたら見えてなかった道が見えている——そんな「前提ずらし」が得意です。興奮すると止まらなくなることも。</p>
+                    <div class="char-quote">「ちょっと待ってください、もしかしてそっちのほうが面白くないですか？」</div>
+                </div>
+            </div>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--gouen);"><span>黄</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--gouen);">豪炎（ごうえん） — メリット・推進</h4>
+                    <div class="char-subtitle">熱血のムードメーカー</div>
+                    <p>べらんめえ口調で案の良いところを嗅ぎつけ、「それだ！」と背中を押してくれます。ただし無責任な煽りにはならず、推す理由を必ず添えます。「今日できる最初の一歩」を提案するのが癖です。</p>
+                    <div class="char-quote">「よっしゃ、そいつで勝負だ！」</div>
+                </div>
+            </div>
+
+            <div class="char-detail">
+                <div class="char-dot" style="background: var(--zero);"><span>黒</span></div>
+                <div class="char-detail-info">
+                    <h4 style="color: var(--zero);">ゼロ — リスク・異議申立て</h4>
+                    <div class="char-subtitle">辛口のリアリスト・孤高の番人</div>
+                    <p>甘い見積もりを許さず、案の欠陥とリスクを容赦なく突きます。全員がGOに傾いても、最後の1人として異議を唱えます。ただし壊すだけでは終わらず、必ず「生存ルート（こうすれば生き残れる）」を提示します。
+                    </p>
+                    <div class="char-quote">「その見積もり、甘い。そのルートは死ぬ。」</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 議論の流れ -->
+        <section class="article-section" id="flow">
+            <h2><span class="section-emoji">🔄</span> 議論の流れ（Phase 0〜5）</h2>
+            <p>
+                円卓の議論は、6つのフェーズに沿って自動的に進行します。<br>
+                あなたは相談を投げて、質問に答えるだけ。構造化された議論が展開されます。
+            </p>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 0</span> 議題セット</h4>
+                <p>シアン（進行役）があなたの相談を整理します。</p>
+                <ul>
+                    <li><strong style="color: var(--text-bright);">議題</strong> — 何について決めたいか</li>
+                    <li><strong style="color: var(--text-bright);">現状</strong> — 今どうなっているか</li>
+                    <li><strong style="color: var(--text-bright);">ゴール</strong> — どうなれば成功か</li>
+                    <li><strong style="color: var(--text-bright);">制約</strong> — 時間・お金などの縛り</li>
+                    <li><strong style="color: var(--text-bright);">評価軸</strong> — 何を優先して判断するか</li>
+                </ul>
+                <p>整理内容はあなたに確認を取ってから次に進みます。修正も可能です。</p>
+            </div>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 1</span> 直感ラウンド</h4>
+                <p>6人全員が、あなたの相談に対する第一印象を述べます。</p>
+                <p>このフェーズは「発散」が目的。結論は出さず、多様な視点を出し合います。<br>
+                    感情面、事実面、リスク面……さまざまな角度の第一印象が集まります。</p>
+            </div>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 2</span> 円卓質問</h4>
+                <p>シアン以外の5人が、あなたにそれぞれの視点で質問します。</p>
+                <ul>
+                    <li><strong style="color: var(--silver);">白銀</strong> — 事実や数字を確認する質問</li>
+                    <li><strong style="color: var(--cocone);">心音</strong> — 気持ちや感情を問う質問</li>
+                    <li><strong style="color: var(--ir);">アイアール</strong> — 理想や「もしも」を問う質問</li>
+                    <li><strong style="color: var(--gouen);">豪炎</strong> — ワクワクする期待を問う質問</li>
+                    <li><strong style="color: var(--zero);">ゼロ</strong> — 最悪のシナリオを問う質問</li>
+                </ul>
+                <p>5問が一覧で提示され、シアンが1問ずつナビゲートしてくれます。<br>
+                    答えにくい質問は「分からない」でもOKです。</p>
+            </div>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 3</span> 討論ラウンド</h4>
+                <p>あなたの回答をもとに、キャラ同士が議論を交わします。</p>
+                <p>対立する意見がぶつかり合い、そこから新しい視点が生まれる——<br>
+                    「対立 → 救い → 発展」の連鎖が、このフェーズの醍醐味です。</p>
+                <p>ゼロが欠陥を指摘すれば、豪炎がメリットを拾い上げ、<br>
+                    アイアールが全く新しい角度から光を当てる。<br>
+                    あなたは聞いているだけで、多角的な分析が進みます。</p>
+            </div>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 4</span> ユーザー参加ラウンド</h4>
+                <p>今度はあなたの番。キャラに対して自由にアクションを取れます。</p>
+                <ul>
+                    <li>気になるキャラに直接質問する</li>
+                    <li>キャラ同士をぶつけてみる（例：「豪炎とゼロで議論して」）</li>
+                    <li>議長を交代してまとめてもらう（例：「アイアールにまとめてほしい」）</li>
+                    <li>自分の考えをぶつけて反応をもらう</li>
+                </ul>
+                <p>納得いくまで繰り返せます。十分と思ったら Phase 5 へ。</p>
+            </div>
+
+            <div class="phase-card">
+                <h4><span class="phase-tag">Phase 5</span> 決断ラウンド</h4>
+                <p>Phase 0 で設定した評価軸に沿って、結論をまとめます。</p>
+                <p>各キャラが最終意見を1文で述べ、シアンが「円卓レポート」を提示します。<br>
+                    レポートには以下が含まれます:</p>
+                <ul>
+                    <li>■ 議題と結論の要約</li>
+                    <li>■ 各メンバーの最終意見</li>
+                    <li>■ 今日の一手（具体的な最初のアクション）</li>
+                    <li>■ 次の判断ポイント</li>
+                </ul>
+                <p>レポートはコピーして手元に保存できるので、議論が終わっても振り返れます。</p>
+            </div>
+        </section>
+
+        <!-- 6. 活用のコツ -->
+        <section class="article-section" id="tips">
+            <h2><span class="section-emoji">💡</span> 活用のコツ</h2>
+
+            <h3>🤝 Phase 4 を活用しよう</h3>
+            <p>Phase 4 はあなたが主役になれるフェーズです。<br>
+                キャラに直接質問したり、キャラ同士をぶつけて議論させたり、<br>
+                自分の考えをぶつけて反応をもらったりできます。</p>
+            <p>特に有効な使い方:</p>
+            <ul>
+                <li><strong style="color: var(--text-bright);">ゼロに質問する</strong> — 「最悪のシナリオを詳しく教えて」で、見落としているリスクを把握</li>
+                <li><strong style="color: var(--text-bright);">豪炎とゼロをぶつける</strong> — 「この案のメリットとリスクで議論して」で、両面を徹底的に比較</li>
+                <li><strong style="color: var(--text-bright);">アイアールにまとめてもらう</strong> — 議長を交代して、全く違う角度からのまとめを得る</li>
+                <li><strong style="color: var(--text-bright);">自分の判断をぶつける</strong> — 「私はAに決めようと思うけど、どう？」で全員の最終反応を確認</li>
+            </ul>
+
+            <h3>📋 レポートを活用しよう</h3>
+            <p>Phase 5 で提示されるレポートには、議論の結論・各キャラの最終意見・次のアクションがまとまっています。<br>
+                コピーしてメモアプリに保存しておけば、後から振り返ることができます。</p>
+        </section>
+
+    </main>
+
+    <!-- CTA -->
+    <section class="article-cta">
+        <div class="article-cta-inner">
+            <h2>さっそく使ってみよう</h2>
+            <p>使い方は分かりましたか？<br>あとは相談を投げるだけ。6人があなたを待っています。</p>
+            <a href="https://gemini.google.com/gem/e0db49e20901?usp=sharing" target="_blank" rel="noopener"
+                class="btn-primary" id="guide-cta">
+                🏛️ 円卓の議論を始める
+            </a>
+            <span class="cta-note">※ Googleアカウントが必要です</span>
+            <br>
+            <a href="index.html" class="btn-link">← トップページに戻る</a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-brand-name">🏛️ 円卓の議論</div>
+                <div class="footer-brand-desc">6人のAIキャラクターによる意思決定支援ボット</div>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">🏠 トップページ</a>
+                <a href="kinokokakenoko.html">💬 サンプル議論を読む</a>
+                <a href="https://gemini.google.com/gem/e0db49e20901?usp=sharing" target="_blank" rel="noopener">🚀
+                    Gemini Gem で使う</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            円卓の議論 v8 ｜ Powered by Gemini Gem
+        </div>
+    </footer>
+
+</body>
+
+</html>

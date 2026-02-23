@@ -30,27 +30,26 @@
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
     :root {
-      --bg: #1a1a2e;
-      --bg-card: #16213e;
-      --bg-user: #0f3460;
-      --text: #e0e0e0;
-      --text-muted: #8892a4;
-      --border: #2a2a4a;
-      --accent: #e94560;
+      --bg: #0b0c10;
+      --bg-card: rgba(31, 40, 51, 0.4);
+      --bg-deep: #050608;
+      --bg-user: rgba(15, 20, 35, 0.8);
+      --text: #c5c6c7;
+      --text-muted: #8a9ba8;
+      --text-bright: #ffffff;
+      --border: rgba(69, 162, 158, 0.2);
+      --accent: #ff4b4b;
 
-      /* キャラクターカラー */
-      --cyan: #00bcd4;
-      /* シアン（青） */
-      --silver: #b0bec5;
-      /* 白銀（白） */
-      --cocone: #ef5350;
-      /* 心音（赤） */
-      --ir: #66bb6a;
-      /* アイアール（緑） */
-      --gouen: #fdd835;
-      /* 豪炎（黄） */
-      --zero: #78909c;
-      /* ゼロ（黒→視認性のためスレートグレー） */
+      /* キャラクターカラー（ネオン系） */
+      --cyan: #00e5ff;
+      --silver: #e0e0e0;
+      --cocone: #ff5252;
+      --ir: #69f0ae;
+      --gouen: #ffd740;
+      --zero: #90a4ae;
+
+      --glass-bg: rgba(15, 20, 25, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -69,10 +68,10 @@
 
     /* ヘッダー */
     .header {
-      background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 50%, #16213e 100%);
-      padding: 40px 20px;
+      background: linear-gradient(135deg, #0b0c10 0%, #0f1923 50%, #0b0c10 100%);
+      padding: 48px 20px 32px;
       text-align: center;
-      border-bottom: 2px solid var(--accent);
+      border-bottom: 1px solid var(--glass-border);
       position: relative;
       overflow: hidden;
     }
@@ -142,6 +141,23 @@
       letter-spacing: 0.08em;
     }
 
+    /* 注意書き */
+    .notice {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 auto 8px;
+      max-width: 800px;
+      font-size: 0.82em;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .notice strong {
+      color: var(--text);
+    }
+
     /* 発言ブロック共通 */
     .message {
       padding: 16px 20px;
@@ -165,8 +181,9 @@
 
     /* キャラクター発言 */
     .message.character {
-      background: var(--bg-card);
-      border-left: 4px solid var(--border);
+      background: var(--glass-bg);
+      border-left: 4px solid var(--glass-border);
+      backdrop-filter: blur(4px);
     }
 
     .message.character.cyan {
@@ -225,22 +242,22 @@
 
     /* ユーザー発言 */
     .message.user {
-      background: var(--bg-user);
-      border-left: 4px solid #5c6bc0;
+      background: rgba(0, 229, 255, 0.04);
+      border-left: 4px solid rgba(0, 229, 255, 0.3);
       margin-left: 20px;
     }
 
     .message.user .user-label {
       font-weight: 700;
-      color: #7986cb;
+      color: var(--cyan);
       font-size: 0.85em;
       margin-bottom: 4px;
     }
 
     /* 質問一覧・レポートなど特別枠 */
     .special-block {
-      background: rgba(0, 188, 212, 0.06);
-      border: 1px solid rgba(0, 188, 212, 0.2);
+      background: rgba(0, 229, 255, 0.04);
+      border: 1px solid rgba(0, 229, 255, 0.15);
       border-radius: 12px;
       padding: 16px 20px;
       margin: 12px 0;
@@ -258,8 +275,8 @@
 
     /* レポートブロック */
     .report {
-      background: rgba(233, 69, 96, 0.06);
-      border: 1px solid rgba(233, 69, 96, 0.2);
+      background: rgba(255, 75, 75, 0.05);
+      border: 1px solid rgba(255, 75, 75, 0.15);
       border-radius: 12px;
       padding: 20px 24px;
       margin: 16px 0;
@@ -283,8 +300,33 @@
     /* セパレーター */
     .separator {
       border: none;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--glass-border);
       margin: 32px 0;
+    }
+
+    /* ナビゲーション */
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 16px;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85em;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(0, 188, 212, 0.08);
     }
 
     /* フッター */
@@ -294,7 +336,17 @@
       font-size: 0.8em;
       margin-top: 40px;
       padding: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--cyan);
     }
   </style>
 </head>
@@ -305,6 +357,16 @@
     <h1>🏛️ 円卓の議論</h1>
     <div class="subtitle">きのこの山 vs たけのこの里 論争</div>
     <div class="meta">Phase 0〜5 完全ログ ｜ Gemini Gem v4</div>
+    <div class="nav-links">
+      <a href="index.html">🏠 トップ</a>
+      <a href="guide.html">📖 使い方ガイド</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>📌 ご注意</strong><br>
+    この議論ログは、Gemini Gem「円卓の議論」での会話内容をもとに整形・再構成したものです。<br>
+    Chat画面そのものの画像ではありません。「あなた」（ユーザー側）の入力文における誤字・脱字は、臨場感を優先し、発言当時のまま修正せずに掲載しています。
   </div>
 
   <div class="container">
@@ -745,7 +807,8 @@
   </div><!-- /container -->
 
   <div class="footer">
-    円卓の議論 v4 ｜ Gemini Gem ｜ Phase 0〜5 完全ログ
+    円卓の議論 v4 ｜ Gemini Gem ｜ Phase 0〜5 完全ログ<br>
+    <a href="index.html">🏠 トップ</a> ｜ <a href="guide.html">📖 使い方ガイド</a>
   </div>
 
 </body>
